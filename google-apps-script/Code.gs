@@ -64,7 +64,7 @@ function buildConfirmationEmail(details) {
     "We appreciate your interest in the project.",
     "",
     "Thank you,",
-    "Programming and Algorithms Club (PaAC)",
+    "Physics and Astronomy Club (PaAC)",
     "IIT Roorkee"
   );
 
