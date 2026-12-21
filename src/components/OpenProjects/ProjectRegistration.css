@@ -1,0 +1,198 @@
+.project-reg-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: #07072f;
+  background-image: url("/Frame_96.png");
+  background-position: center;
+}
+
+.project-reg-section {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 6.5rem 1.5rem 4rem;
+  box-sizing: border-box;
+}
+
+.project-reg-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.project-reg-header h1 {
+  font-family: "Paytone One", sans-serif;
+  font-size: 2.5rem;
+  color: #eca674;
+  margin-bottom: 0.75rem;
+}
+
+.project-reg-subtitle {
+  font-family: "Josefin Sans", sans-serif;
+  font-size: 1.05rem;
+  color: #f9ede9;
+  line-height: 1.5;
+}
+
+.project-reg-card {
+  background-color: #2d3787b4;
+  border: 1px solid rgba(236, 166, 116, 0.4);
+  border-radius: 1.5rem;
+  padding: 2rem;
+  box-sizing: border-box;
+}
+
+.project-reg-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.reg-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  text-align: left;
+}
+
+.reg-field label {
+  font-family: "Josefin Sans", sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #eca674;
+}
+
+.reg-required {
+  color: #ffc7ba;
+}
+
+.project-reg-form input,
+.project-reg-form select {
+  width: 100%;
+  height: auto;
+  margin-bottom: 0;
+  padding: 0.75rem 0.9rem;
+  font-family: "Josefin Sans", sans-serif;
+  font-size: 1rem;
+  color: #ffffff;
+  background-color: #050528;
+  border: 1px solid rgba(236, 166, 116, 0.55);
+  border-radius: 6px;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.project-reg-form input::placeholder {
+  color: rgba(249, 237, 233, 0.55);
+}
+
+.project-reg-form input:focus,
+.project-reg-form select:focus {
+  border-color: #f9bc90;
+  box-shadow: 0 0 0 2px rgba(236, 166, 116, 0.35);
+}
+
+.project-reg-form input:disabled,
+.project-reg-form select:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.reg-sub-input {
+  margin-top: 0.4rem;
+}
+
+.reg-error {
+  font-family: "Josefin Sans", sans-serif;
+  font-size: 0.875rem;
+  color: #ffc7ba;
+  margin: 0;
+}
+
+.reg-status {
+  padding: 0.85rem 1rem;
+  border-radius: 6px;
+  font-family: "Josefin Sans", sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.reg-status-success {
+  background-color: rgba(25, 135, 84, 0.22);
+  border: 1px solid rgba(117, 221, 168, 0.65);
+  color: #d8f8e8;
+}
+
+.reg-status-error {
+  background-color: rgba(220, 53, 69, 0.22);
+  border: 1px solid rgba(255, 199, 186, 0.7);
+  color: #ffd8cf;
+}
+
+.reg-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.reg-submit-btn {
+  width: 100%;
+  background-color: #eca674;
+  border: 3px solid #eca674;
+  border-radius: 5px;
+  color: #07072f;
+  padding: 0.7rem 1.25rem;
+  font-family: "Josefin Sans", sans-serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.reg-submit-btn:hover:not(:disabled) {
+  background-color: #2c2b6c9d;
+  color: #eca674;
+}
+
+.reg-submit-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.reg-back-link {
+  font-size: 0.95rem;
+  padding-bottom: 2px;
+}
+
+@media screen and (max-width: 768px) {
+  .project-reg-section {
+    padding: 5.5rem 1.25rem 3rem;
+  }
+
+  .project-reg-header h1 {
+    font-size: 2rem;
+  }
+
+  .project-reg-card {
+    padding: 1.5rem;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .project-reg-section {
+    padding: 5rem 1rem 2.5rem;
+  }
+
+  .project-reg-header h1 {
+    font-size: 1.75rem;
+  }
+
+  .project-reg-card {
+    padding: 1.25rem 1rem;
+    border-radius: 1rem;
+  }
+}

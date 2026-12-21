@@ -7,6 +7,7 @@ import Contact from "./components/Contact/Contact";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import Library from "./components/Library/Library";
 import OpenProjects from "./components/OpenProjects/OpenProjects";
+import ProjectRegistration from "./components/OpenProjects/ProjectRegistration";
 import Layout from "./components/Layout";
 import Test from "./components/Test/Test" ;
 
@@ -24,6 +25,7 @@ function App() {
         { path: "/contact-us", element: <Contact /> },
         { path: "/library", element: <Library /> },
         { path: "/open-projects", element: <OpenProjects /> },
+        { path: "/open-projects/register", element: <ProjectRegistration /> },
       ],
     },
   ]);

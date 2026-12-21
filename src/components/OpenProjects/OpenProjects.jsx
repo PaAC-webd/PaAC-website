@@ -1,45 +1,43 @@
 import "./OpenProjects.css";
 import Footer from "../Footer/Footer";
 import ProjectCard from "./Card";
-const spaceId = import.meta.env.VITE_SPACE_ID;
-const accessToken = import.meta.env.VITE_ACCESS_TOKEN;
 import { useState, useEffect } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import Faq from "./Faq";
+import { fetchOpenProjects } from "./projectsApi";
 
 export default function Events() {
+  const location = useLocation();
+  const navigate = useNavigate();
   const [projects, setProjects] = useState(null);
+  const [registrationSuccess, setRegistrationSuccess] = useState(
+    () => location.state?.registrationSuccess || null
+  );
 
   useEffect(() => {
-    window
-      .fetch(`https://graphql.contentful.com/content/v1/spaces/${spaceId}/`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${accessToken}`,
-        },
-        body: JSON.stringify({
-          query: `query {
-            projectsCollection {
-              items {
-                title
-                description
-                date
-                compressedLink
-                duration
-                image {
-                  url
-                }
-              }
-            }
-          }`,
-        }),
+    if (location.state?.registrationSuccess) {
+      navigate(location.pathname, { replace: true, state: null });
+    }
+  }, [location.pathname, location.state, navigate]);
+
+  useEffect(() => {
+    if (!registrationSuccess) return;
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setRegistrationSuccess(null);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [registrationSuccess]);
+
+  useEffect(() => {
+    fetchOpenProjects()
+      .then((items) => {
+        setProjects(items);
       })
-      .then((response) => response.json())
-      .then(({ data, errors }) => {
-        if (errors) {
-          console.error(errors);
-        }
-        setProjects(data.projectsCollection.items);
+      .catch((error) => {
+        console.error(error);
       });
   }, []);
 
@@ -77,6 +75,51 @@ export default function Events() {
       <div className="footer">
         <Footer />
       </div>
+
+      {registrationSuccess && (
+        <div
+          className="reg-modal-overlay"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="reg-modal-title"
+          onClick={() => setRegistrationSuccess(null)}
+        >
+          <div
+            className="reg-modal-card"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <h2 id="reg-modal-title" className="reg-modal-title">
+              Registration Completed Successfully!
+            </h2>
+            <p className="reg-modal-text">
+              Your application for{" "}
+              <strong>{registrationSuccess.project}</strong> has been
+              successfully submitted.
+            </p>
+            <p className="reg-modal-text">
+              {registrationSuccess.emailSent ? (
+                <>
+                  A confirmation email has been sent to{" "}
+                  <strong>{registrationSuccess.email}</strong>.
+                </>
+              ) : (
+                <>
+                  Your registration has been saved, though we could not send a
+                  confirmation email to{" "}
+                  <strong>{registrationSuccess.email}</strong> right now.
+                </>
+              )}
+            </p>
+            <button
+              type="button"
+              className="project-register-btn reg-modal-close-btn"
+              onClick={() => setRegistrationSuccess(null)}
+            >
+              Close
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
