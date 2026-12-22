@@ -6,12 +6,17 @@
 
 .projects-container {
   background-image: url("/Frame_96.png");
+  width: 100%;
+  overflow-x: hidden;
+  box-sizing: border-box;
 }
 .open-projects {
   padding: 5rem 3rem;
   display: flex;
   flex-direction: column;
   align-items: center;
+  width: 100%;
+  box-sizing: border-box;
   /* justify-content: center; */
 }
 
@@ -39,9 +44,11 @@
   text-align: center;
   justify-content: space-between;
   width: 22rem;
+  max-width: calc(100% - 1.5rem);
   margin: 1rem;
   padding: 1rem;
   height: fit-content;
+  box-sizing: border-box;
 }
 .project-card:hover .button {
   background-size: 20px 2px, 0 2px, 100% 2px;
@@ -52,7 +59,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 1.25rem;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
   width: 100%;
   margin-top: 0.5rem;
 }
@@ -103,6 +111,7 @@
 .project-title {
   color: #eca674;
   margin-bottom: 1.5rem;
+  width: 100%;
 }
 
 .project-details {
@@ -189,6 +198,19 @@
   padding: 15px 20px;
 }
 
+.faq-doc-link {
+  color: #eca674;
+  font-family: "Josefin Sans", sans-serif;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.faq-doc-link:hover {
+  color: #f9bc90;
+}
+
 .AccordionChevron {
   color: #eca674;
   transition: transform 300ms cubic-bezier(0.87, 0, 0.13, 1);
@@ -215,12 +237,31 @@
   }
 }
 
-@media screen and (max-width: 400px){
+@media screen and (max-width: 768px) {
+  .open-projects {
+    padding: 5rem 1.5rem 3rem;
+  }
+
+  .faq {
+    box-sizing: border-box;
+    padding: 1rem 0;
+  }
+}
+
+@media screen and (max-width: 480px){
   .open-projects{
-    padding: 80px 24px;
+    padding: 4.75rem 1rem 2.5rem;
+  }
+  .open-projects > h1 {
+    font-size: 2rem;
+    padding: 1.25rem 0;
+    text-align: center;
   }
   .project-card{
-    width: 90vw;
+    width: 100%;
+    max-width: 22rem;
+    margin: 0.75rem 0;
+    padding: 1rem 0.75rem;
   }
   .project-image{
     width: 10rem;
@@ -236,12 +277,16 @@
   align-items: center;
   justify-content: center;
   padding: 1.25rem;
+  overflow-y: auto;
+  box-sizing: border-box;
   z-index: 1000;
 }
 
 .reg-modal-card {
   width: 100%;
   max-width: 480px;
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
   background-color: #050528;
   border: 2px solid #eca674;
   border-radius: 1.25rem;
@@ -271,15 +316,68 @@
   color: #ffffff;
 }
 
-.reg-modal-close-btn {
-  margin-top: 0.75rem;
-  padding: 0.55rem 1.75rem;
+.reg-modal-assignment {
+  margin-top: 1.25rem;
+  padding: 1.25rem 1rem;
+  background-color: #2d3787b4;
+  border: 1px solid rgba(236, 166, 116, 0.45);
+  border-radius: 0.9rem;
+}
+
+.reg-modal-assignment-title {
+  font-family: "Josefin Sans", sans-serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #eca674;
+  margin-bottom: 0.55rem;
+  line-height: 1.35;
+}
+
+.reg-modal-assignment-text {
+  font-family: "Josefin Sans", sans-serif;
+  font-size: 0.95rem;
+  color: #f9ede9;
+  line-height: 1.5;
+  margin-bottom: 1rem;
+}
+
+.reg-modal-assignment-btn {
+  display: inline-block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.7rem 1.25rem;
   font-size: 1rem;
+  line-height: 1.35;
+  text-align: center;
+  word-break: break-word;
+}
+
+.reg-modal-assignment-fallback {
+  font-family: "Josefin Sans", sans-serif;
+  font-size: 0.9rem;
+  color: #ffc7ba;
+  line-height: 1.45;
+  margin: 0;
+}
+
+.reg-modal-close-btn {
+  display: inline-block;
+  margin-top: 1.15rem;
+  padding: 0.35rem 0.5rem;
+  font-size: 0.95rem;
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
 }
 
 @media screen and (max-width: 480px) {
+  .reg-modal-overlay {
+    padding: 0.85rem;
+  }
+
   .reg-modal-card {
-    padding: 1.5rem 1.25rem;
+    padding: 1.5rem 1.15rem;
+    border-radius: 1rem;
   }
 
   .reg-modal-title {
@@ -288,5 +386,36 @@
 
   .reg-modal-text {
     font-size: 0.95rem;
+  }
+
+  .reg-modal-assignment {
+    padding: 1rem 0.85rem;
+  }
+
+  .reg-modal-assignment-title {
+    font-size: 1.05rem;
+  }
+
+  .reg-modal-assignment-text {
+    font-size: 0.9rem;
+  }
+
+  .reg-modal-assignment-btn {
+    padding: 0.65rem 0.9rem;
+    font-size: 0.95rem;
+  }
+}
+
+@media screen and (max-width: 360px) {
+  .reg-modal-overlay {
+    padding: 0.6rem;
+  }
+
+  .reg-modal-card {
+    padding: 1.25rem 0.9rem;
+  }
+
+  .reg-modal-title {
+    font-size: 1.2rem;
   }
 }

@@ -15,6 +15,41 @@ const VALID_YEARS = ["1st Year", "2nd Year", "3rd Year", "4th Year", "Other"];
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const EMAIL_SUBJECT = "PaAC Open Projects — Registration Confirmation";
 
+const ASSIGNMENT_URLS_BY_SLUG = {
+  // Magnetic Funnel
+  "stochastic-modelling-and-bayesian-inference-in-magnetic-granular-flow":
+    "https://forms.gle/3z4PgLJXTHo3uJFK7",
+  "magnetic-funnel": "https://forms.gle/3z4PgLJXTHo3uJFK7",
+
+  // Artifact Removal from Astro Images
+  "artifact-removal-in-astro-images": "https://forms.gle/E8kf7d14ntvkJszJ7",
+  "artifact-removal-from-astro-images": "https://forms.gle/E8kf7d14ntvkJszJ7",
+
+  // Virtual Radio Telescope
+  "virtual-radio-telescope":
+    "https://docs.google.com/forms/d/e/1FAIpQLSc2BCvlSnXx3g9QJf1Qnt8LEc9iSUvTcJLp9e7ynbMZvwU2-A/viewform",
+
+  // Elliptic Curve Cryptography
+  "design-and-implementation-of-a-custom-secure-network-protocol-with-elliptic-curve-cryptography":
+    "https://docs.google.com/forms/d/e/1FAIpQLSceJ-wheO15H2CQJMxO-6oYwbk3fYl-D75LE4i7Pfycul1rqQ/viewform",
+  "elliptic-curve-cryptography":
+    "https://docs.google.com/forms/d/e/1FAIpQLSceJ-wheO15H2CQJMxO-6oYwbk3fYl-D75LE4i7Pfycul1rqQ/viewform",
+
+  // Tiny Physics
+  "tinyphysics-exoplanet-mass-inference-from-transit-timing-variations":
+    "https://tally.so/r/OQP8GA",
+  "tiny-physics": "https://tally.so/r/OQP8GA",
+
+  // Macroscopic Quasiparticles
+  "macroscopic-quasiparticles":
+    "https://docs.google.com/forms/d/e/1FAIpQLSeKH51tMpS2U1vqNJwh2ehmuK3Y1h53CE7GFrDF9QwJn1ByRA/viewform?usp=publish-editor",
+};
+
+function getAssignmentUrlBySlug(projectSlug) {
+  const normalizedSlug = String(projectSlug || "").trim().toLowerCase();
+  return ASSIGNMENT_URLS_BY_SLUG[normalizedSlug] || "";
+}
+
 function jsonResponse(payload) {
   return ContentService.createTextOutput(JSON.stringify(payload)).setMimeType(
     ContentService.MimeType.JSON
@@ -59,7 +94,19 @@ function buildConfirmationEmail(details) {
     "- Branch: " + details.branch,
     "- Year: " + details.year,
     "- Project Applied For: " + details.project,
-    "- Registration Timestamp: " + formattedTime,
+    "- Registration Timestamp: " + formattedTime
+  );
+
+  if (details.assignmentUrl) {
+    plainLines.push(
+      "",
+      "Next Step: Complete Your Mandatory Assignment",
+      "To proceed with your selected project, please complete the mandatory assignment here:",
+      details.assignmentUrl
+    );
+  }
+
+  plainLines.push(
     "",
     "We appreciate your interest in the project.",
     "",
@@ -112,6 +159,15 @@ function buildConfirmationEmail(details) {
     escapeHtml(formattedTime) +
     "</td></tr>" +
     "</table>" +
+    (details.assignmentUrl
+      ? '<div style="margin:20px 0 0;padding:16px;background-color:#2d3787;border:1px solid rgba(236,166,116,0.45);border-radius:10px;text-align:center;">' +
+        '<p style="margin:0 0 8px;font-size:15px;font-weight:700;color:#eca674;">Next Step: Complete Your Mandatory Assignment</p>' +
+        '<p style="margin:0 0 14px;font-size:13px;color:#f9ede9;">To proceed with your selected project, please complete the mandatory assignment using the link below.</p>' +
+        '<a href="' +
+        escapeHtml(details.assignmentUrl) +
+        '" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:10px 18px;background-color:#eca674;color:#07072f;text-decoration:none;font-weight:700;border-radius:6px;font-size:14px;">Complete Mandatory Assignment &rarr;</a>' +
+        "</div>"
+      : "") +
     '<p style="margin:20px 0 14px;">We appreciate your interest in the project.</p>' +
     '<p style="margin:0;">Thank you,<br/><strong style="color:#eca674;">Programming and Algorithms Club (PaAC)</strong><br/>IIT Roorkee</p>' +
     "</div>" +
@@ -203,6 +259,7 @@ function doPost(e) {
     const branch = String(body.branch || "").trim();
     const year = String(body.year || "").trim();
     const project = String(body.project || "").trim();
+    const projectSlug = String(body.projectSlug || "").trim().toLowerCase();
 
     if (!name) {
       return jsonResponse({ ok: false, error: "Full Name is required." });
@@ -233,6 +290,18 @@ function doPost(e) {
     }
     if (!project) {
       return jsonResponse({ ok: false, error: "Project is required." });
+    }
+
+    // Resolve the mandatory assignment using the Contentful project slug.
+    // An unmapped project does not block registration, but is logged for configuration.
+    const assignmentUrl = getAssignmentUrlBySlug(projectSlug);
+    if (!assignmentUrl) {
+      console.warn(
+        "No mandatory assignment URL configured for projectSlug:",
+        projectSlug,
+        "project:",
+        project
+      );
     }
 
     const sheet = getOrCreateSheet();
@@ -277,6 +346,7 @@ function doPost(e) {
         branch: branch,
         year: year,
         project: project,
+        assignmentUrl: assignmentUrl,
         timestamp: timestamp,
       });
 
@@ -299,6 +369,9 @@ function doPost(e) {
     return jsonResponse({
       ok: true,
       emailSent: emailSent,
+      project: project,
+      assignmentUrl: assignmentUrl,
+      assignmentRequired: Boolean(assignmentUrl),
       message: "Successfully registered for " + project + ".",
     });
   } catch (err) {

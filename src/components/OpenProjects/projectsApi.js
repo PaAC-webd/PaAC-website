@@ -43,6 +43,41 @@ export function toProjectSlug(title = "") {
     .replace(/^-+|-+$/g, "");
 }
 
+const ASSIGNMENT_URLS_BY_SLUG = {
+  // Magnetic Funnel
+  "stochastic-modelling-and-bayesian-inference-in-magnetic-granular-flow":
+    "https://forms.gle/3z4PgLJXTHo3uJFK7",
+  "magnetic-funnel": "https://forms.gle/3z4PgLJXTHo3uJFK7",
+
+  // Artifact Removal from Astro Images
+  "artifact-removal-in-astro-images": "https://forms.gle/E8kf7d14ntvkJszJ7",
+  "artifact-removal-from-astro-images": "https://forms.gle/E8kf7d14ntvkJszJ7",
+
+  // Virtual Radio Telescope
+  "virtual-radio-telescope":
+    "https://docs.google.com/forms/d/e/1FAIpQLSc2BCvlSnXx3g9QJf1Qnt8LEc9iSUvTcJLp9e7ynbMZvwU2-A/viewform",
+
+  // Elliptic Curve Cryptography
+  "design-and-implementation-of-a-custom-secure-network-protocol-with-elliptic-curve-cryptography":
+    "https://docs.google.com/forms/d/e/1FAIpQLSceJ-wheO15H2CQJMxO-6oYwbk3fYl-D75LE4i7Pfycul1rqQ/viewform",
+  "elliptic-curve-cryptography":
+    "https://docs.google.com/forms/d/e/1FAIpQLSceJ-wheO15H2CQJMxO-6oYwbk3fYl-D75LE4i7Pfycul1rqQ/viewform",
+
+  // Tiny Physics
+  "tinyphysics-exoplanet-mass-inference-from-transit-timing-variations":
+    "https://tally.so/r/OQP8GA",
+  "tiny-physics": "https://tally.so/r/OQP8GA",
+
+  // Macroscopic Quasiparticles
+  "macroscopic-quasiparticles":
+    "https://docs.google.com/forms/d/e/1FAIpQLSeKH51tMpS2U1vqNJwh2ehmuK3Y1h53CE7GFrDF9QwJn1ByRA/viewform?usp=publish-editor",
+};
+
+export function getProjectAssignmentUrl(projectTitle = "") {
+  const slug = toProjectSlug(projectTitle);
+  return ASSIGNMENT_URLS_BY_SLUG[slug] || null;
+}
+
 export async function fetchOpenProjects() {
   if (!spaceId || !accessToken) {
     throw new Error("Contentful configuration is missing.");

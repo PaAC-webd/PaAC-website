@@ -4,7 +4,7 @@ import ProjectCard from "./Card";
 import { useState, useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import Faq from "./Faq";
-import { fetchOpenProjects } from "./projectsApi";
+import { fetchOpenProjects, getProjectAssignmentUrl } from "./projectsApi";
 
 export default function Events() {
   const location = useLocation();
@@ -76,50 +76,83 @@ export default function Events() {
         <Footer />
       </div>
 
-      {registrationSuccess && (
-        <div
-          className="reg-modal-overlay"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="reg-modal-title"
-          onClick={() => setRegistrationSuccess(null)}
-        >
+      {registrationSuccess && (() => {
+        const assignmentUrl =
+          registrationSuccess.assignmentUrl ||
+          getProjectAssignmentUrl(registrationSuccess.project);
+
+        return (
           <div
-            className="reg-modal-card"
-            onClick={(event) => event.stopPropagation()}
+            className="reg-modal-overlay"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="reg-modal-title"
+            onClick={() => setRegistrationSuccess(null)}
           >
-            <h2 id="reg-modal-title" className="reg-modal-title">
-              Registration Completed Successfully!
-            </h2>
-            <p className="reg-modal-text">
-              Your application for{" "}
-              <strong>{registrationSuccess.project}</strong> has been
-              successfully submitted.
-            </p>
-            <p className="reg-modal-text">
-              {registrationSuccess.emailSent ? (
-                <>
-                  A confirmation email has been sent to{" "}
-                  <strong>{registrationSuccess.email}</strong>.
-                </>
-              ) : (
-                <>
-                  Your registration has been saved, though we could not send a
-                  confirmation email to{" "}
-                  <strong>{registrationSuccess.email}</strong> right now.
-                </>
-              )}
-            </p>
-            <button
-              type="button"
-              className="project-register-btn reg-modal-close-btn"
-              onClick={() => setRegistrationSuccess(null)}
+            <div
+              className="reg-modal-card"
+              onClick={(event) => event.stopPropagation()}
             >
-              Close
-            </button>
+              <h2 id="reg-modal-title" className="reg-modal-title">
+                Registration Completed Successfully!
+              </h2>
+              <p className="reg-modal-text">
+                Your application for{" "}
+                <strong>{registrationSuccess.project}</strong> has been
+                successfully submitted.
+              </p>
+              <p className="reg-modal-text">
+                {registrationSuccess.emailSent ? (
+                  <>
+                    A confirmation email has been sent to{" "}
+                    <strong>{registrationSuccess.email}</strong>.
+                  </>
+                ) : (
+                  <>
+                    Your registration has been saved, though we could not send
+                    a confirmation email to{" "}
+                    <strong>{registrationSuccess.email}</strong> right now.
+                  </>
+                )}
+              </p>
+
+              <div className="reg-modal-assignment">
+                <h3 className="reg-modal-assignment-title">
+                  Next Step: Complete Your Mandatory Assignment
+                </h3>
+                <p className="reg-modal-assignment-text">
+                  To proceed with your selected project, please complete the
+                  mandatory assignment using the link below.
+                </p>
+                {assignmentUrl ? (
+                  <a
+                    href={assignmentUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="project-register-btn reg-modal-assignment-btn"
+                  >
+                    Complete Mandatory Assignment →
+                  </a>
+                ) : (
+                  <p className="reg-modal-assignment-fallback">
+                    No mandatory assignment link is currently configured for
+                    this project. Please check your confirmation email or
+                    contact the PaAC team.
+                  </p>
+                )}
+              </div>
+
+              <button
+                type="button"
+                className="button reg-modal-close-btn"
+                onClick={() => setRegistrationSuccess(null)}
+              >
+                Close
+              </button>
+            </div>
           </div>
-        </div>
-      )}
+        );
+      })()}
     </div>
   );
 }
