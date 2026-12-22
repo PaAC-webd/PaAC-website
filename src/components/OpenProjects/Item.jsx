@@ -12,7 +12,20 @@ const Item = (props) => {
       </Accordion.Header>
       <Accordion.Content className="AccordionContent">
         <div className="AccordionContentText">
-        {props.answer}
+          {props.answer}
+          {props.link && (
+            <>
+              {" "}
+              <a
+                href={props.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="faq-doc-link"
+              >
+                {props.linkText || props.link}
+              </a>
+            </>
+          )}
         </div>
       </Accordion.Content>
     </Accordion.Item>

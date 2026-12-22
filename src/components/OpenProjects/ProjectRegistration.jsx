@@ -195,6 +195,7 @@ export default function ProjectRegistration() {
       branch: formData.branch.trim(),
       year: formData.year,
       project: formData.project,
+      projectSlug: toProjectSlug(formData.project),
     };
 
     setIsSubmitting(true);
@@ -247,9 +248,14 @@ export default function ProjectRegistration() {
         replace: true,
         state: {
           registrationSuccess: {
-            project: payload.project,
+            project: result.project || payload.project,
             email: payload.email,
             emailSent: result.emailSent === true,
+            assignmentUrl:
+              typeof result.assignmentUrl === "string"
+                ? result.assignmentUrl
+                : "",
+            assignmentRequired: Boolean(result.assignmentRequired),
           },
         },
       });

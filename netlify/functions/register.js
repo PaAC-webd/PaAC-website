@@ -58,10 +58,20 @@ export const handler = async (event) => {
       };
     }
 
+    const responsePayload = {
+      ...parsed,
+      ...(parsed && typeof parsed === "object"
+        ? {
+            assignmentUrl: parsed.assignmentUrl ?? "",
+            assignmentRequired: Boolean(parsed.assignmentRequired),
+          }
+        : {}),
+    };
+
     return {
       statusCode: upstreamResponse.ok ? 200 : upstreamResponse.status,
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(parsed),
+      body: JSON.stringify(responsePayload),
     };
   } catch (error) {
     return {
