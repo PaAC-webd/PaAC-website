@@ -53,6 +53,21 @@ export default function Events() {
     return "Loading...";
   }
 
+  const getProjectYear = (project) => {
+    if (!project || typeof project.date !== "string") return null;
+    const yearMatch = project.date.trim().match(/^(\d{4})/);
+    if (yearMatch) return Number(yearMatch[1]);
+    const parsed = new Date(project.date);
+    return Number.isNaN(parsed.getTime()) ? null : parsed.getUTCFullYear();
+  };
+
+  const winterProjects2026 = projects.filter(
+    (project) => getProjectYear(project) === 2026
+  );
+  const previousProjects = projects.filter((project) => {
+    const year = getProjectYear(project);
+    return year !== null && year < 2026;
+  });
 
   return (
     <div className="projects-container">
@@ -65,11 +80,28 @@ export default function Events() {
           {/* <h1>FAQ</h1> */}
           <Faq />
         </section>
-        <div className="projects">
-          {projects.map((project) => {
-            return <ProjectCard {...project} key={project.title} />;
-          })}
-        </div>
+
+        {winterProjects2026.length > 0 && (
+          <div className="projects-section">
+            <h2 className="projects-section-heading">Open Projects 2026</h2>
+            <div className="projects">
+              {winterProjects2026.map((project) => (
+                <ProjectCard {...project} key={project.title} />
+              ))}
+            </div>
+          </div>
+        )}
+
+        {previousProjects.length > 0 && (
+          <div className="projects-section">
+            <h2 className="projects-section-heading">Previous Year Open Projects</h2>
+            <div className="projects">
+              {previousProjects.map((project) => (
+                <ProjectCard {...project} key={project.title} />
+              ))}
+            </div>
+          </div>
+        )}
       </section>
 
       <div className="footer">
