@@ -18,9 +18,12 @@ export default function Footer() {
           </div>
           <div className="footer-div contact">
             <h1 className="footer-headings">Contact</h1>
-            <h2 className="footer-body">Sumedh : +91 9850672970</h2>
-            <h2 className="footer-body">Prajwal : +91 9949216026</h2>
-            <h2 className="footer-body">Khushi : +91 8168405906</h2>
+            <h2 className="footer-body">
+              Aditya: <a href="tel:+917702286764">+91 77022 86764</a>
+            </h2>
+            <h2 className="footer-body">
+              Karan: <a href="tel:+919136650114">+91 91366 50114</a>
+            </h2>
           </div>
         </div>
         <div className="footer-div-right">
