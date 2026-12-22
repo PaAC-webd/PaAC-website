@@ -1,0 +1,17 @@
+[Unit]
+Description=PaAC Open Projects Registration API Proxy
+After=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/home/ubuntu/PaAC-website
+EnvironmentFile=/home/ubuntu/PaAC-website/.env
+Environment=PORT=3001
+Environment=HOST=127.0.0.1
+ExecStart=/usr/bin/node /home/ubuntu/PaAC-website/server/index.js
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

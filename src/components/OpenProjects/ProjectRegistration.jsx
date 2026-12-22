@@ -8,7 +8,7 @@ import {
 } from "./projectsApi";
 import "./ProjectRegistration.css";
 
-const PROXY_ENDPOINT = "/.netlify/functions/register";
+const PROXY_ENDPOINT = "/api/register";
 const APPS_SCRIPT_URL = import.meta.env.VITE_APPS_SCRIPT_URL;
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const YEAR_OPTIONS = ["1st Year", "2nd Year", "3rd Year", "4th Year", "Other"];
